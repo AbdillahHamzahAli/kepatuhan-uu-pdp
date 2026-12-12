@@ -6,6 +6,7 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 	import PasalChip from '#lib/components/app/PasalChip.svelte';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import Hero from '#lib/components/app/Hero.svelte';
 
 	const C = KB.cakupan;
 	const ANGKA: [number, string][] = [
@@ -43,13 +44,10 @@
 <svelte:head><title>Basis pengetahuan · Cek Kepatuhan UU PDP</title></svelte:head>
 
 <div class="space-y-8">
-	<div class="space-y-1">
-		<h1 class="text-2xl font-semibold tracking-tight">Isi knowledge base</h1>
-		<p class="max-w-3xl text-sm text-muted-foreground">
-			Semua fakta berasal dari text processing UU 27/2022 dan dapat ditelusuri ke pasalnya. Aturan dan kuesioner dibangkitkan dari
-			fakta tersebut.
-		</p>
-	</div>
+	<Hero label="Knowledge base" judul="Isi" sorot="knowledge base">
+		Semua fakta berasal dari text processing UU 27/2022 dan dapat ditelusuri ke pasalnya. Aturan dan kuesioner dibangkitkan dari
+		fakta tersebut.
+	</Hero>
 
 	<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
 		{#each ANGKA as [n, t] (t)}
@@ -118,7 +116,7 @@
 			</div>
 			<Input bind:value={cari} type="search" placeholder="Saring aturan" class="max-w-xs" />
 		</div>
-		<div class="rounded-lg border">
+		<div class="overflow-hidden rounded-3xl border bg-card">
 			<Table.Root>
 				<Table.Header>
 					<Table.Row>

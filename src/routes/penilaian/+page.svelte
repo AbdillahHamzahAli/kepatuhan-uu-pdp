@@ -17,6 +17,7 @@
 	import StatusBadge from '#lib/components/app/StatusBadge.svelte';
 	import RingkasanStatus from '#lib/components/app/RingkasanStatus.svelte';
 	import ProfilDialog from '#lib/components/app/ProfilDialog.svelte';
+	import Hero from '#lib/components/app/Hero.svelte';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import Undo2 from '@lucide/svelte/icons/undo-2';
@@ -74,25 +75,26 @@
 <ProfilDialog bind:open={profilBuka} />
 
 <div class="space-y-6">
-	<div class="flex flex-wrap items-end justify-between gap-4">
-		<div class="space-y-1">
-			<h1 class="text-2xl font-semibold tracking-tight">Kuesioner kepatuhan</h1>
-			<p class="max-w-2xl text-sm text-muted-foreground">
-				Pertanyaan dibangkitkan dari knowledge base UU 27/2022.
-			</p>
-		</div>
-		<div class="flex flex-wrap items-center gap-2">
-			<Button variant="ghost" size="sm" disabled={!penilaian.riwayat.length} onclick={() => penilaian.urungkan()}>
-				<Undo2 /> Urungkan
-			</Button>
-			<Button variant="outline" size="sm" onclick={() => (profilBuka = true)}>
+	<Hero label="Self-assessment" judul="Kuesioner" sorot="kepatuhan">
+		Pertanyaan dibangkitkan dari knowledge base UU 27/2022.
+		{#snippet aksi()}
+			<Button variant="outline" size="sm" class="border-transparent bg-cream text-ink hover:bg-cream/90 dark:bg-cream dark:hover:bg-cream/90" onclick={() => (profilBuka = true)}>
 				<FileJson /> Profil
 			</Button>
-		</div>
-	</div>
+			<Button
+				variant="ghost"
+				size="sm"
+				class="text-cream hover:bg-white/10 hover:text-cream dark:hover:bg-white/10"
+				disabled={!penilaian.riwayat.length}
+				onclick={() => penilaian.urungkan()}
+			>
+				<Undo2 /> Urungkan
+			</Button>
+		{/snippet}
+	</Hero>
 
 	{#if penilaian.kosong}
-		<Card.Root class="border-dashed py-4">
+		<Card.Root class="masuk masuk-1 border-2 border-dashed border-foreground/15 bg-transparent py-4 shadow-none ring-0">
 			<Card.Content class="flex flex-wrap items-center gap-2 px-4 text-sm">
 				<span class="mr-1 text-muted-foreground">Belum ada jawaban. Isi dari awal, atau mulai dari profil contoh:</span>
 				{#each PRESET.slice(0, -1) as p, i (p.nama)}
@@ -120,14 +122,14 @@
 							title={l.subjudul}
 							aria-current={i === aktif ? 'step' : undefined}
 							class={cn(
-								'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-muted disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent',
-								i === aktif && 'bg-muted font-medium'
+								'flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-sm transition-all hover:bg-foreground/5 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent',
+								i === aktif && 'bg-ink font-medium text-cream shadow-md hover:bg-ink dark:bg-cream dark:text-ink dark:hover:bg-cream'
 							)}
 						>
 							<span class={cn('size-2 shrink-0 rounded-full', st ? WARNA_STATUS[st].titik : 'bg-primary')}></span>
 							<span class="flex-1 truncate">{l.judul}</span>
 							{#if terpakai[i]}
-								<span class="text-xs text-muted-foreground tabular-nums">{terjawab[i]}/{tampil[i].length}</span>
+								<span class={cn('text-xs tabular-nums', i === aktif ? 'opacity-70' : 'text-muted-foreground')}>{terjawab[i]}/{tampil[i].length}</span>
 							{:else}
 								<span class="text-[10px] text-muted-foreground">tidak berlaku</span>
 							{/if}
@@ -140,7 +142,7 @@
 		<!-- langkah aktif -->
 		<section class="min-w-0 space-y-5">
 			<select
-				class="h-9 w-full rounded-md border bg-background px-2 text-sm lg:hidden"
+				class="h-10 w-full rounded-full border bg-card px-4 text-sm lg:hidden"
 				aria-label="Pilih langkah"
 				value={aktif}
 				onchange={(e) => keLangkah(+(e.currentTarget as HTMLSelectElement).value)}
@@ -152,14 +154,14 @@
 
 			<div class="space-y-2">
 				<div class="flex items-center justify-between gap-3 text-xs text-muted-foreground">
-					<span>Langkah {Math.min(posisi + 1, urutanAktif.length)} dari {urutanAktif.length}</span>
+					<span class="label-tiket">Langkah {Math.min(posisi + 1, urutanAktif.length)} dari {urutanAktif.length}</span>
 					<span class="tabular-nums">{jumlahTerjawab} dari {jumlahPertanyaan} pertanyaan terjawab</span>
 				</div>
 				<Progress value={jumlahTerjawab} max={Math.max(jumlahPertanyaan, 1)} />
 			</div>
 
-			<div class="space-y-2">
-				<h2 class="text-xl font-semibold tracking-tight">{langkah.judul}</h2>
+			<div class="space-y-3 rounded-3xl border border-dashed border-foreground/15 p-5">
+				<h2 class="text-2xl font-semibold">{langkah.judul}</h2>
 				{#if langkah.kewajiban.length}
 					<ul class="space-y-1.5">
 						{#each langkah.kewajiban as k (k.id)}
@@ -175,11 +177,11 @@
 				{/if}
 			</div>
 
-			<div class="space-y-3">
+			<div class="space-y-4">
 				{#each tampil[aktif] as q (q.id)}
 					<Pertanyaan {q} nilai={penilaian.jawaban[q.id]} onubah={(v) => penilaian.set(q.id, v)} sorot={sorot === q.id} />
 				{:else}
-					<p class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+					<p class="rounded-3xl border-2 border-dashed border-foreground/15 p-5 text-sm text-muted-foreground">
 						Semua kewajiban di langkah ini tidak berlaku untuk profil Anda, jadi pertanyaan pemenuhannya disembunyikan.
 					</p>
 				{/each}
@@ -190,21 +192,22 @@
 				{/if}
 			</div>
 
-			<div class="flex items-center justify-between gap-3 border-t pt-4">
-				<Button variant="outline" disabled={sebelum === undefined} onclick={() => sebelum !== undefined && keLangkah(sebelum)}><ChevronLeft /> Sebelumnya</Button>
+			<div class="flex items-center justify-between gap-3 border-t border-dashed border-foreground/20 pt-5">
+				<Button variant="outline" size="lg" disabled={sebelum === undefined} onclick={() => sebelum !== undefined && keLangkah(sebelum)}><ChevronLeft /> Sebelumnya</Button>
 				{#if sesudah === undefined}
-					<Button href="/hasil">Lihat hasil <ChevronRight /></Button>
+					<Button size="lg" href="/hasil" class="pr-1.5">Lihat hasil <span class="grid size-8 place-items-center rounded-full bg-ink text-gold"><ChevronRight /></span></Button>
 				{:else}
-					<Button onclick={() => keLangkah(sesudah)}>Berikutnya <ChevronRight /></Button>
+					<Button size="lg" class="pr-1.5" onclick={() => keLangkah(sesudah)}>Berikutnya <span class="grid size-8 place-items-center rounded-full bg-ink text-gold"><ChevronRight /></span></Button>
 				{/if}
 			</div>
 		</section>
 
 		<!-- ringkasan langsung -->
 		<aside class="space-y-4">
-			<Card.Root class="gap-4 py-4 lg:sticky lg:top-20">
-				<Card.Header class="px-4">
+			<Card.Root class="gap-4 pt-0 pb-4 lg:sticky lg:top-20">
+				<Card.Header class="tekstur-garis flex items-center justify-between bg-forest px-4 py-3 text-cream">
 					<Card.Title class="text-sm">Hasil sementara</Card.Title>
+					<span class="label-tiket rounded-full bg-gold px-2 py-0.5 text-ink">Live</span>
 				</Card.Header>
 				<Card.Content class="space-y-4 px-4">
 					<RingkasanStatus baris={penilaian.hasil.baris} onpilih={(id) => goto(`/hasil#r-${id.replace(/[^A-Za-z0-9]/g, '-')}`)} />

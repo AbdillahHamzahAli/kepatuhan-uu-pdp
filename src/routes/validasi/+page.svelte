@@ -9,6 +9,7 @@
 	import StatusBadge from '#lib/components/app/StatusBadge.svelte';
 	import Check from '@lucide/svelte/icons/check';
 	import X from '@lucide/svelte/icons/x';
+	import Hero from '#lib/components/app/Hero.svelte';
 
 	const uji = KB.test.map((t) => ({
 		...t,
@@ -52,13 +53,10 @@
 <svelte:head><title>Validasi · Cek Kepatuhan UU PDP</title></svelte:head>
 
 <div class="space-y-8">
-	<div class="space-y-1">
-		<h1 class="text-2xl font-semibold tracking-tight">Validasi</h1>
-		<p class="max-w-3xl text-sm text-muted-foreground">
-			Test cases Fase 4 dijalankan ulang di browser dengan mesin inferensi TypeScript, lalu dibandingkan dengan status yang diharapkan
-			dan hasil Python di notebook.
-		</p>
-	</div>
+	<Hero label="Pengujian" judul="" sorot="Validasi">
+		Test cases Fase 4 dijalankan ulang di browser dengan mesin inferensi TypeScript, lalu dibandingkan dengan status yang diharapkan
+		dan hasil Python di notebook.
+	</Hero>
 
 	<div class="grid gap-3 sm:grid-cols-2">
 		<Card.Root class="gap-1 py-4">
@@ -84,7 +82,7 @@
 		</Tabs.List>
 
 		<Tabs.Content value="test" class="pt-3">
-			<div class="rounded-lg border">
+			<div class="overflow-hidden rounded-3xl border bg-card">
 				<Table.Root>
 					<Table.Header>
 						<Table.Row>
@@ -115,7 +113,7 @@
 		</Tabs.Content>
 
 		<Tabs.Content value="startup" class="pt-3">
-			<div class="rounded-lg border">
+			<div class="overflow-hidden rounded-3xl border bg-card">
 				<Table.Root>
 					<Table.Header>
 						<Table.Row>

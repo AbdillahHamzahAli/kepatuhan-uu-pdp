@@ -5,7 +5,6 @@
 		INDEX_KEWAJIBAN,
 		hitungPerStatus,
 		jelaskan,
-		penyebabTidakPatuh,
 		type BarisHasil,
 		type Fakta
 	} from '#lib/engine.js';
@@ -17,6 +16,8 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import PasalChip from './PasalChip.svelte';
 	import JejakPenalaran from './JejakPenalaran.svelte';
+	import SaranTindakLanjut from './SaranTindakLanjut.svelte';
+	import { saranUntuk } from '#lib/saran.js';
 	import { cn } from '#lib/utils.js';
 
 	let {
@@ -55,9 +56,7 @@
 				<Card.Root id={domId(b.id)} class="gap-3 border-l-4 border-l-st-tp py-4">
 					<Card.Content class="space-y-3 px-4">
 						{@render kepala(b)}
-						{#each penyebabTidakPatuh(b.id, F) as x (x)}
-							<p class="text-sm text-st-tp">✗ Belum terpenuhi: {x}</p>
-						{/each}
+						<SaranTindakLanjut saran={saranUntuk(b.id, F)} {ontanya} />
 						<Collapsible.Root>
 							<Collapsible.Trigger class="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
 								<ChevronDown class="size-3.5 transition-transform group-data-[state=open]:rotate-180" /> Mengapa kewajiban ini berlaku
@@ -112,6 +111,11 @@
 							Tidak terpenuhi, tetapi undang-undang menyediakan kewajiban pengganti. Penilaian dialihkan ke
 							{#each KB.pengganti[b.id] ?? [] as d, i (d)}{i ? ', ' : ''}<PasalChip label={INDEX_KEWAJIBAN[d].pasal} />{/each}.
 						</p>
+						{#each KB.pengganti[b.id] ?? [] as d (d)}
+							<p class="border-l-2 border-st-da pl-3 text-sm text-muted-foreground italic">
+								<PasalChip label={INDEX_KEWAJIBAN[d].pasal} /> {INDEX_KEWAJIBAN[d].teks}
+							</p>
+						{/each}
 					</Card.Content>
 				</Card.Root>
 			{/each}
@@ -152,6 +156,13 @@
 				{#each per['TIDAK BERLAKU'] as b (b.id)}<PasalChip label={b.pasal} class="mr-1" />{/each}
 			</p>
 		</section>
+	{/if}
+
+	{#if per['TIDAK PATUH'].length}
+		<p class="text-xs text-muted-foreground">
+			Saran tindak lanjut hanya disusun dari isi basis pengetahuan (teks UU 27/2022, aturan, dan kuesioner). Saran tidak memuat langkah
+			teknis di luar teks undang-undang dan bukan nasihat hukum.
+		</p>
 	{/if}
 
 	{#if adaSanksi}

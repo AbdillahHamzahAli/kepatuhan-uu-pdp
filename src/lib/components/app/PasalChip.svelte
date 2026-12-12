@@ -10,7 +10,7 @@
 <button
 	type="button"
 	class={cn(
-		'inline-flex items-center rounded-md border border-border bg-background px-1.5 py-0.5 align-baseline font-mono text-[0.78em] leading-tight whitespace-nowrap text-foreground/80 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none',
+		'inline-flex items-center rounded-full border border-forest/25 bg-forest/8 px-2 py-0.5 align-baseline font-mono text-[0.78em] leading-tight whitespace-nowrap text-foreground/80 transition-colors hover:border-gold hover:bg-gold hover:text-ink focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none',
 		className
 	)}
 	title="Buka teks {teks}"

@@ -7,6 +7,7 @@
 	import UnitPasal from '#lib/components/app/UnitPasal.svelte';
 	import Search from '@lucide/svelte/icons/search';
 	import { cn } from '#lib/utils.js';
+	import Hero from '#lib/components/app/Hero.svelte';
 
 	let cari = $state('');
 	let kategori = $state<string | null>(null);
@@ -32,11 +33,9 @@
 <svelte:head><title>Pasal · Cek Kepatuhan UU PDP</title></svelte:head>
 
 <div class="space-y-6">
-	<div class="space-y-1">
-		<h1 class="text-2xl font-semibold tracking-tight">Teks UU 27/2022</h1>
-	</div>
+	<Hero label="Sumber hukum" judul="Teks" sorot="UU 27/2022" />
 
-	<Accordion.Root type="single" class="rounded-lg border px-4">
+	<Accordion.Root type="single" class="rounded-3xl border bg-card px-5">
 		<Accordion.Item value="definisi" class="border-b-0">
 			<Accordion.Trigger>Definisi istilah dari Pasal 1 ({KB.definisi.length})</Accordion.Trigger>
 			<Accordion.Content>
@@ -82,7 +81,7 @@
 			<p class="text-sm text-muted-foreground">Tidak ada unit yang cocok. Coba kata lain atau hapus filter kategori.</p>
 		{/each}
 		{#if cocok.length > batas}
-			<button class="w-full rounded-lg border border-dashed py-3 text-sm text-muted-foreground hover:bg-muted" onclick={() => (batas += 40)}>
+			<button class="w-full rounded-full border-2 border-dashed border-foreground/15 py-3 text-sm text-muted-foreground hover:bg-muted" onclick={() => (batas += 40)}>
 				Tampilkan {Math.min(40, cocok.length - batas)} unit berikutnya
 			</button>
 		{/if}

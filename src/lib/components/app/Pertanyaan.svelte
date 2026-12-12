@@ -61,20 +61,20 @@
 
 <fieldset
 	class={cn(
-		'space-y-3 rounded-lg border p-4 transition-colors',
-		q.peran === 'pemicu' ? 'border-border bg-muted/30' : 'border-border',
-		sorot && 'ring-2 ring-primary/60'
+		'masuk relative space-y-4 rounded-3xl border-0 bg-card p-5 shadow-[0_1px_2px_oklch(0_0_0/4%),0_12px_28px_-18px_oklch(0.3_0.04_155/35%)] ring-1 ring-foreground/8 transition-all hover:-translate-y-0.5 hover:shadow-[0_1px_2px_oklch(0_0_0/4%),0_18px_36px_-18px_oklch(0.3_0.04_155/45%)] sm:p-6',
+		q.peran === 'pemicu' && 'border-l-4 border-l-gold',
+		sorot && 'ring-2 ring-primary'
 	)}
 	id="q-{q.id}"
 >
 	<legend class="sr-only">{q.teks}</legend>
 	<div class="space-y-1">
-		<p class="text-sm leading-relaxed font-medium">
+		<p class="text-base leading-relaxed font-medium">
 			{q.teks}
 			{#each q.sumber.split(', ') as s (s)}<PasalChip label={s} class="ml-1" />{/each}
 		</p>
 		{#if q.konteks}<p class="text-xs text-muted-foreground">{q.konteks}</p>{/if}
-		<p class="text-[11px] tracking-wide text-muted-foreground uppercase">
+		<p class="label-tiket inline-flex w-fit rounded-full bg-forest/10 px-2.5 py-1 text-forest dark:bg-forest/40 dark:text-cream">
 			{q.peran === 'pemicu' ? 'Menentukan apakah kewajiban berlaku' : q.peran === 'data' ? 'Profil data' : 'Pemenuhan kewajiban'}
 		</p>
 	</div>
@@ -99,10 +99,10 @@
 		<RadioGroup.Root
 			value={nilaiYT}
 			onValueChange={(x) => onubah(x === 'ya' ? true : x === 'tidak' ? false : null)}
-			class="flex flex-wrap gap-x-5 gap-y-2"
+			class="flex flex-wrap gap-2"
 		>
 			{#each [['ya', 'Ya'], ['tidak', 'Tidak'], ['x', 'Belum tahu']] as [val, teks] (val)}
-				<div class="flex items-center gap-2">
+				<div class="flex items-center gap-2 rounded-full border border-foreground/15 bg-background/60 py-1.5 pr-4 pl-2 transition-all hover:border-foreground/30 has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-primary has-[[data-state=checked]]:text-primary-foreground has-[[data-state=checked]]:shadow-[0_6px_16px_-8px_var(--gold)]">
 					<RadioGroup.Item value={val} id="{uid}-{val}" />
 					<Label for="{uid}-{val}" class="font-normal">{teks}</Label>
 				</div>
@@ -110,9 +110,9 @@
 		</RadioGroup.Root>
 	{:else}
 		<div class="space-y-3">
-			<RadioGroup.Root value={modeJam} onValueChange={(x) => ubahJam(x)} class="flex flex-wrap gap-x-5 gap-y-2">
+			<RadioGroup.Root value={modeJam} onValueChange={(x) => ubahJam(x)} class="flex flex-wrap gap-2">
 				{#each [['sudah', 'Sudah'], ['belum', 'Belum dilaksanakan'], ['x', 'Belum tahu']] as [val, teks] (val)}
-					<div class="flex items-center gap-2">
+					<div class="flex items-center gap-2 rounded-full border border-foreground/15 bg-background/60 py-1.5 pr-4 pl-2 transition-all hover:border-foreground/30 has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-primary has-[[data-state=checked]]:text-primary-foreground has-[[data-state=checked]]:shadow-[0_6px_16px_-8px_var(--gold)]">
 						<RadioGroup.Item value={val} id="{uid}-{val}" />
 						<Label for="{uid}-{val}" class="font-normal">{teks}</Label>
 					</div>
