@@ -122,11 +122,11 @@
 							title={l.subjudul}
 							aria-current={i === aktif ? 'step' : undefined}
 							class={cn(
-								'flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-sm transition-all hover:bg-foreground/5 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent',
+								'flex w-full items-center gap-2 rounded-3xl px-3 py-2 text-left text-sm transition-all hover:bg-foreground/5 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent',
 								i === aktif && 'bg-ink font-medium text-cream shadow-md hover:bg-ink dark:bg-cream dark:text-ink dark:hover:bg-cream'
 							)}
 						>
-							<span class={cn('size-2 shrink-0 rounded-full', st ? WARNA_STATUS[st].titik : 'bg-primary')}></span>
+							<span class={cn('size-2 shrink-0 rounded-3xl', st ? WARNA_STATUS[st].titik : 'bg-primary')}></span>
 							<span class="flex-1 truncate">{l.judul}</span>
 							{#if terpakai[i]}
 								<span class={cn('text-xs tabular-nums', i === aktif ? 'opacity-70' : 'text-muted-foreground')}>{terjawab[i]}/{tampil[i].length}</span>
@@ -142,7 +142,7 @@
 		<!-- langkah aktif -->
 		<section class="min-w-0 space-y-5">
 			<select
-				class="h-10 w-full rounded-full border bg-card px-4 text-sm lg:hidden"
+				class="h-10 w-full rounded-3xl border bg-card px-4 text-sm lg:hidden"
 				aria-label="Pilih langkah"
 				value={aktif}
 				onchange={(e) => keLangkah(+(e.currentTarget as HTMLSelectElement).value)}
@@ -195,9 +195,9 @@
 			<div class="flex items-center justify-between gap-3 border-t border-dashed border-foreground/20 pt-5">
 				<Button variant="outline" size="lg" disabled={sebelum === undefined} onclick={() => sebelum !== undefined && keLangkah(sebelum)}><ChevronLeft /> Sebelumnya</Button>
 				{#if sesudah === undefined}
-					<Button size="lg" href="/hasil" class="pr-1.5">Lihat hasil <span class="grid size-8 place-items-center rounded-full bg-ink text-gold"><ChevronRight /></span></Button>
+					<Button size="lg" href="/hasil" class="pr-1.5">Lihat hasil <span class="grid size-8 place-items-center rounded-3xl bg-ink text-gold"><ChevronRight /></span></Button>
 				{:else}
-					<Button size="lg" class="pr-1.5" onclick={() => keLangkah(sesudah)}>Berikutnya <span class="grid size-8 place-items-center rounded-full bg-ink text-gold"><ChevronRight /></span></Button>
+					<Button size="lg" class="pr-1.5" onclick={() => keLangkah(sesudah)}>Berikutnya <span class="grid size-8 place-items-center rounded-3xl bg-ink text-gold"><ChevronRight /></span></Button>
 				{/if}
 			</div>
 		</section>
@@ -207,7 +207,7 @@
 			<Card.Root class="gap-4 pt-0 pb-4 lg:sticky lg:top-20">
 				<Card.Header class="tekstur-garis flex items-center justify-between bg-forest px-4 py-3 text-cream">
 					<Card.Title class="text-sm">Hasil sementara</Card.Title>
-					<span class="label-tiket rounded-full bg-gold px-2 py-0.5 text-ink">Live</span>
+					<span class="label-tiket rounded-3xl bg-gold px-2 py-0.5 text-ink">Live</span>
 				</Card.Header>
 				<Card.Content class="space-y-4 px-4">
 					<RingkasanStatus baris={penilaian.hasil.baris} onpilih={(id) => goto(`/hasil#r-${id.replace(/[^A-Za-z0-9]/g, '-')}`)} />

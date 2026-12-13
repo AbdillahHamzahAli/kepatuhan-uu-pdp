@@ -67,8 +67,8 @@
 				{#each jenis as [j, n] (j)}
 					<div class="grid grid-cols-[minmax(0,10rem)_1fr_2.5rem] items-center gap-3 text-sm">
 						<span class="truncate text-muted-foreground" title={j}>{j}</span>
-						<div class="h-2 rounded-full bg-muted">
-							<div class="h-2 rounded-full bg-primary" style="width: {(n / maks) * 100}%"></div>
+						<div class="h-2 rounded-3xl bg-muted">
+							<div class="h-2 rounded-3xl bg-primary" style="width: {(n / maks) * 100}%"></div>
 						</div>
 						<span class="text-right tabular-nums">{n}</span>
 					</div>

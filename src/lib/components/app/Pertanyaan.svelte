@@ -74,7 +74,7 @@
 			{#each q.sumber.split(', ') as s (s)}<PasalChip label={s} class="ml-1" />{/each}
 		</p>
 		{#if q.konteks}<p class="text-xs text-muted-foreground">{q.konteks}</p>{/if}
-		<p class="label-tiket inline-flex w-fit rounded-full bg-forest/10 px-2.5 py-1 text-forest dark:bg-forest/40 dark:text-cream">
+		<p class="label-tiket inline-flex w-fit rounded-3xl bg-forest/10 px-2.5 py-1 text-forest dark:bg-forest/40 dark:text-cream">
 			{q.peran === 'pemicu' ? 'Menentukan apakah kewajiban berlaku' : q.peran === 'data' ? 'Profil data' : 'Pemenuhan kewajiban'}
 		</p>
 	</div>
@@ -102,7 +102,7 @@
 			class="flex flex-wrap gap-2"
 		>
 			{#each [['ya', 'Ya'], ['tidak', 'Tidak'], ['x', 'Belum tahu']] as [val, teks] (val)}
-				<div class="flex items-center gap-2 rounded-full border border-foreground/15 bg-background/60 py-1.5 pr-4 pl-2 transition-all hover:border-foreground/30 has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-primary has-[[data-state=checked]]:text-primary-foreground has-[[data-state=checked]]:shadow-[0_6px_16px_-8px_var(--gold)]">
+				<div class="flex items-center gap-2 rounded-3xl border border-foreground/15 bg-background/60 py-1.5 pr-4 pl-2 transition-all hover:border-foreground/30 has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-primary has-[[data-state=checked]]:text-primary-foreground has-[[data-state=checked]]:shadow-[0_6px_16px_-8px_var(--gold)]">
 					<RadioGroup.Item value={val} id="{uid}-{val}" />
 					<Label for="{uid}-{val}" class="font-normal">{teks}</Label>
 				</div>
@@ -112,7 +112,7 @@
 		<div class="space-y-3">
 			<RadioGroup.Root value={modeJam} onValueChange={(x) => ubahJam(x)} class="flex flex-wrap gap-2">
 				{#each [['sudah', 'Sudah'], ['belum', 'Belum dilaksanakan'], ['x', 'Belum tahu']] as [val, teks] (val)}
-					<div class="flex items-center gap-2 rounded-full border border-foreground/15 bg-background/60 py-1.5 pr-4 pl-2 transition-all hover:border-foreground/30 has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-primary has-[[data-state=checked]]:text-primary-foreground has-[[data-state=checked]]:shadow-[0_6px_16px_-8px_var(--gold)]">
+					<div class="flex items-center gap-2 rounded-3xl border border-foreground/15 bg-background/60 py-1.5 pr-4 pl-2 transition-all hover:border-foreground/30 has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-primary has-[[data-state=checked]]:text-primary-foreground has-[[data-state=checked]]:shadow-[0_6px_16px_-8px_var(--gold)]">
 						<RadioGroup.Item value={val} id="{uid}-{val}" />
 						<Label for="{uid}-{val}" class="font-normal">{teks}</Label>
 					</div>

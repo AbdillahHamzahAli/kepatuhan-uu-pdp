@@ -46,7 +46,7 @@
 	>
 		<Card.Root class="gap-5 rounded-none shadow-none ring-0">
 			<Card.Header class="gap-3">
-				<span class="label-tiket w-fit rounded-full bg-forest px-2.5 py-1 text-cream">Laporan kepatuhan</span>
+				<span class="label-tiket w-fit rounded-3xl bg-forest px-2.5 py-1 text-cream">Laporan kepatuhan</span>
 				<Card.Description>UU 27/2022 · {penilaian.preset ?? 'Profil Anda'} · {tanggal}</Card.Description>
 				<Card.Title class="text-3xl leading-tight font-semibold text-balance">{judul}</Card.Title>
 				<p class="text-sm text-muted-foreground">
@@ -60,14 +60,14 @@
 		<div
 			class="relative flex flex-col justify-between gap-6 border-t-2 border-dashed border-ink/25 bg-gold p-6 text-ink sm:border-t-0 sm:border-l-2"
 		>
-			<span class="absolute -top-3 -left-3 hidden size-6 rounded-full bg-background sm:block"></span>
-			<span class="absolute -bottom-3 -left-3 hidden size-6 rounded-full bg-background sm:block"></span>
+			<span class="absolute -top-3 -left-3 hidden size-6 rounded-3xl bg-background sm:block"></span>
+			<span class="absolute -bottom-3 -left-3 hidden size-6 rounded-3xl bg-background sm:block"></span>
 			<div>
 				<p class="text-5xl font-semibold tabular-nums">{nPA}/{berlaku}</p>
 				<p class="label-tiket mt-1 opacity-70">Kewajiban patuh</p>
 				<div class="mt-3 flex gap-1" aria-hidden="true">
 					{#each Array.from({ length: 6 }) as _, i (i)}
-						<span class={['h-1 flex-1 rounded-full', berlaku && i < Math.round((nPA / berlaku) * 6) ? 'bg-ink' : 'bg-ink/20']}></span>
+						<span class={['h-1 flex-1 rounded-3xl', berlaku && i < Math.round((nPA / berlaku) * 6) ? 'bg-ink' : 'bg-ink/20']}></span>
 					{/each}
 				</div>
 			</div>

@@ -342,7 +342,7 @@
 				bind:value={cari}
 				type="search"
 				placeholder="Cari pasal, mis. 36"
-				class="h-9 w-full rounded-full border border-white/10 bg-white/10 px-4 text-sm text-cream placeholder:text-cream/45 backdrop-blur focus:border-gold focus:outline-none"
+				class="h-9 w-full rounded-3xl border border-white/10 bg-white/10 px-4 text-sm text-cream placeholder:text-cream/45 backdrop-blur focus:border-gold focus:outline-none"
 				onkeydown={(e) => {
 					if (e.key === 'Enter' && hasilCari[0]) fokusKe(hasilCari[0].id);
 				}}
@@ -352,7 +352,7 @@
 					{#each hasilCari as s (s.id)}
 						<li>
 							<button type="button" class="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/10" onclick={() => fokusKe(s.id)}>
-								<span class="size-2 rounded-full {s.kewajiban ? 'bg-gold' : 'bg-[oklch(0.68_0.24_340)]'}"></span>
+								<span class="size-2 rounded-3xl {s.kewajiban ? 'bg-gold' : 'bg-[oklch(0.68_0.24_340)]'}"></span>
 								{s.label}
 								<span class="ml-auto text-xs text-cream/50">{s.keluar}→ · →{s.masuk}</span>
 							</button>
@@ -374,32 +374,34 @@
 
 		<div class="absolute top-3 right-3 flex flex-col gap-1.5">
 			{#each [{ Ikon: Plus, aksi: () => perbesarDi(1.25), label: 'Perbesar' }, { Ikon: Minus, aksi: () => perbesarDi(0.8), label: 'Perkecil' }, { Ikon: Maximize, aksi: reset, label: 'Pas ke layar' }] as { Ikon, aksi, label } (label)}
-				<Button size="icon-sm" variant="ghost" class="rounded-full bg-white/10 text-cream hover:bg-white/20 hover:text-cream" onclick={aksi} aria-label={label} title={label}>
+				<Button size="icon-sm" variant="ghost" class="rounded-3xl bg-white/10 text-cream hover:bg-white/20 hover:text-cream" onclick={aksi} aria-label={label} title={label}>
 					<Ikon />
 				</Button>
 			{/each}
 		</div>
 
 		<div class="pointer-events-none absolute bottom-3 left-3 space-y-1 rounded-2xl bg-black/35 px-3 py-2 text-[11px] text-cream/85 backdrop-blur">
-			<p class="flex items-center gap-2"><span class="size-2.5 rounded-full bg-gold"></span>Pasal berisi kewajiban yang dinilai</p>
-			<p class="flex items-center gap-2"><span class="size-2.5 rounded-full bg-[oklch(0.68_0.24_340)]"></span>Pasal lain yang terkait</p>
+			<p class="flex items-center gap-2"><span class="size-2.5 rounded-3xl bg-gold"></span>Pasal berisi kewajiban yang dinilai</p>
+			<p class="flex items-center gap-2"><span class="size-2.5 rounded-3xl bg-[oklch(0.68_0.24_340)]"></span>Pasal lain yang terkait</p>
 			<p class="flex items-center gap-2"><span class="h-0.5 w-4 bg-gold"></span>merujuk ke (keluar)</p>
 			<p class="flex items-center gap-2"><span class="h-0.5 w-4 bg-[oklch(0.75_0.12_230)]"></span>dirujuk oleh (masuk)</p>
 		</div>
 	</div>
 
-	<aside class="space-y-4 rounded-3xl border bg-card p-5 text-sm">
+	<aside class="flex flex-col gap-4 rounded-3xl border bg-card p-5 text-sm lg:h-[40rem]">
 		{#if terpilih}
-			<div class="space-y-2">
+			<div class="shrink-0 space-y-2">
 				<p class="text-xs text-muted-foreground">Bab {terpilih.bab ?? '-'}</p>
 				<h3 class="text-lg font-semibold">{terpilih.label}</h3>
-				<div class="flex flex-wrap gap-2">
-					{#if terpilih.kewajiban}<span class="rounded-full bg-gold px-2 py-0.5 text-xs text-ink">kewajiban dinilai</span>{/if}
-					<Button size="sm" variant="outline" class="rounded-full" onclick={() => pasalDialog.tampilkanId(terpilih.id)}>Buka teks pasal</Button>
+				<div class="flex flex-wrap items-center gap-2">
+					{#if terpilih.kewajiban}<span class="inline-flex h-8 items-center rounded-3xl bg-gold px-3.5 text-xs font-medium text-ink">kewajiban dinilai</span>{/if}
+					<Button size="sm" variant="outline" class="rounded-3xl" onclick={() => pasalDialog.tampilkanId(terpilih.id)}>Buka teks pasal</Button>
 				</div>
 			</div>
-			{@render daftar('Merujuk ke', keluar, 'keluar')}
-			{@render daftar('Dirujuk oleh', masuk, 'masuk')}
+			<div class="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain lg:pr-1">
+				{@render daftar('Merujuk ke', keluar, 'keluar')}
+				{@render daftar('Dirujuk oleh', masuk, 'masuk')}
+			</div>
 		{:else}
 			<h3 class="font-semibold">Cara membaca graf</h3>
 			<p class="text-muted-foreground">
@@ -419,7 +421,7 @@
 					{#each [...SIMPUL].sort((a, b) => b.masuk - a.masuk).slice(0, 6) as s (s.id)}
 						<button
 							type="button"
-							class="rounded-full border px-2 py-0.5 text-xs hover:border-gold hover:bg-gold hover:text-ink"
+							class="rounded-3xl border px-2 py-0.5 text-xs hover:border-gold hover:bg-gold hover:text-ink"
 							onclick={() => (pilih = s.id)}>{s.label} · {s.masuk}</button
 						>
 					{/each}
@@ -431,12 +433,12 @@
 
 {#snippet daftar(judul: string, isi: typeof SISI, arah: 'keluar' | 'masuk')}
 	<div>
-		<p class="mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+		<p class="sticky top-0 z-10 mb-1 flex items-center gap-1.5 bg-card py-1 text-xs font-medium text-muted-foreground">
 			{#if arah === 'keluar'}<ArrowRight class="size-3.5 text-gold" />{:else}<ArrowLeft class="size-3.5 text-[oklch(0.6_0.12_230)]" />{/if}
 			{judul} ({isi.length})
 		</p>
 		{#if isi.length}
-			<ul class="space-y-2">
+			<ul class="max-h-64 space-y-2 overflow-y-auto overscroll-contain pr-1 lg:max-h-none lg:overflow-visible lg:pr-0">
 				{#each isi as s (s.dari + s.ke)}
 					{@const lawan = arah === 'keluar' ? s.ke : s.dari}
 					<li class="rounded-2xl bg-muted/50 p-2.5">

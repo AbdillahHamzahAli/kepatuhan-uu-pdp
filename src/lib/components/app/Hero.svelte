@@ -27,8 +27,8 @@
 		<KoinEmas class="size-full" />
 	</div>
 	<div class="flex min-h-44 flex-col justify-center gap-4 p-6 sm:p-9 sm:pr-80">
-		<span class="inline-flex w-fit items-center gap-2 rounded-full bg-ink/80 py-1 pr-3 pl-1 text-[11px] font-medium tracking-wide uppercase">
-			<span class="rounded-full bg-gold px-2 py-0.5 text-ink">UU PDP</span>
+		<span class="inline-flex w-fit items-center gap-2 rounded-3xl bg-ink/80 py-1 pr-3 pl-1 text-[11px] font-medium tracking-wide uppercase">
+			<span class="rounded-3xl bg-gold px-2 py-0.5 text-ink">UU PDP</span>
 			{label}
 		</span>
 		<h1 class="max-w-2xl text-3xl leading-tight font-semibold text-balance sm:text-4xl">

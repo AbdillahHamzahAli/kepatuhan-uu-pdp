@@ -63,7 +63,7 @@
 					aria-pressed={kategori === k}
 					onclick={() => (kategori = kategori === k ? null : k)}
 					class={cn(
-						'rounded-full border px-3 py-1 text-xs lowercase transition-colors hover:bg-muted',
+						'rounded-3xl border px-3 py-1 text-xs lowercase transition-colors hover:bg-muted',
 						kategori === k && 'border-primary bg-primary text-primary-foreground hover:bg-primary/90'
 					)}>{k} <span class="opacity-60">{n}</span></button
 				>
@@ -81,7 +81,7 @@
 			<p class="text-sm text-muted-foreground">Tidak ada unit yang cocok. Coba kata lain atau hapus filter kategori.</p>
 		{/each}
 		{#if cocok.length > batas}
-			<button class="w-full rounded-full border-2 border-dashed border-foreground/15 py-3 text-sm text-muted-foreground hover:bg-muted" onclick={() => (batas += 40)}>
+			<button class="w-full rounded-3xl border-2 border-dashed border-foreground/15 py-3 text-sm text-muted-foreground hover:bg-muted" onclick={() => (batas += 40)}>
 				Tampilkan {Math.min(40, cocok.length - batas)} unit berikutnya
 			</button>
 		{/if}

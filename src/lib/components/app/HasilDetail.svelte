@@ -42,7 +42,7 @@
 
 {#snippet judulBagian(status: keyof typeof WARNA_STATUS, n: number)}
 	<h3 class="flex items-center gap-2 text-sm font-semibold">
-		<span class={cn('size-2.5 rounded-full', WARNA_STATUS[status].titik)}></span>
+		<span class={cn('size-2.5 rounded-3xl', WARNA_STATUS[status].titik)}></span>
 		{NAMA_STATUS[status]}
 		<span class="font-normal text-muted-foreground">{n}</span>
 	</h3>
