@@ -8,9 +8,9 @@
 </script>
 
 <span
-	class={cn('inline-flex h-5 shrink-0 items-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap', w.latar, w.teks, className)}
+	class={cn('inline-flex h-5 shrink-0 items-center gap-1.5 rounded-3xl px-2 text-xs font-medium whitespace-nowrap', w.latar, w.teks, className)}
 	title={status}
 >
-	<span class={cn('size-1.5 rounded-full', w.titik)}></span>
+	<span class={cn('size-1.5 rounded-3xl', w.titik)}></span>
 	{NAMA_STATUS[status]}
 </span>
